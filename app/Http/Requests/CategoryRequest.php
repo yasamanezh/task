@@ -4,6 +4,19 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use OpenApi\Annotations as OA;
+
+/**
+ * @OA\Schema(
+ *     schema="CategoryRequest",
+ *     required={"name","slug"},
+ *     @OA\Property(property="name", type="string", example="دسته‌بندی نمونه"),
+ *     @OA\Property(property="slug", type="string", example="sample-category"),
+ *     @OA\Property(property="description", type="string"),
+ *     @OA\Property(property="parent_id", type="integer", nullable=true),
+ *     @OA\Property(property="is_active", type="boolean", example=true)
+ * )
+ */
 
 class CategoryRequest extends FormRequest
 {
