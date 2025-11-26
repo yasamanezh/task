@@ -1,0 +1,86 @@
+@font-face {
+    font-family: IRANYekanX;
+    font-style: normal;
+    font-weight: 100;
+    src: url(../fonts/woff/IRANYEKANX/IRANYekanX-Thin.woff) format("woff"), url(/fonts/woff2/IRANYEKANX/IRANYekanX-Thin.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: IRANYekanX;
+    font-style: normal;
+    font-weight: 200;
+    src: url(../fonts/woff/IRANYEKANX/IRANYekanX-UltraLight.woff) format("woff"), url(/fonts/woff2/IRANYEKANX/IRANYekanX-UltraLight.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: IRANYekanX;
+    font-style: normal;
+    font-weight: 300;
+    src: url(../fonts/woff/IRANYEKANX/IRANYekanX-Light.woff) format("woff"), url(/fonts/woff2/IRANYEKANX/IRANYekanX-Light.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: IRANYekanX;
+    font-style: normal;
+    font-weight: 500;
+    src: url(../fonts/woff/IRANYEKANX/IRANYekanX-Medium.woff) format("woff"), url(/fonts/woff2/IRANYEKANX/IRANYekanX-Medium.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: IRANYekanX;
+    font-style: normal;
+    font-weight: 600;
+    src: url(../fonts/woff/IRANYEKANX/IRANYekanX-DemiBold.woff) format("woff"), url(/fonts/woff2/IRANYEKANX/IRANYekanX-DemiBold.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: IRANYekanX;
+    font-style: normal;
+    font-weight: 800;
+    src: url(../fonts/woff/IRANYEKANX/IRANYekanX-ExtraBold.woff) format("woff"), url(/fonts/woff2/IRANYEKANX/IRANYekanX-ExtraBold.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: IRANYekanX;
+    font-style: normal;
+    font-weight: 900;
+    src: url(../fonts/woff/IRANYEKANX/IRANYekanX-Black.woff) format("woff"), url(/fonts/woff2/IRANYEKANX/IRANYekanX-Black.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: IRANYekanX;
+    font-style: normal;
+    font-weight: 950;
+    src: url(../fonts/woff/IRANYEKANX/IRANYekanX-ExtraBlack.woff) format("woff"), url(/fonts/woff2/IRANYEKANX/IRANYekanX-ExtraBlack.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: IRANYekanX;
+    font-style: normal;
+    font-weight: 1000;
+    src: url(../fonts/woff/IRANYEKANX/IRANYekanX-Heavy.woff) format("woff"), url(/fonts/woff2/IRANYEKANX/IRANYekanX-Heavy.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: IRANYekanX;
+    font-style: normal;
+    font-weight: 700;
+    src: url(../fonts/woff/IRANYEKANX/IRANYekanX-Bold.woff) format("woff"), url(/fonts/woff2/IRANYEKANX/IRANYekanX-Bold.woff2) format("woff2")
+}
+
+@font-face {
+    font-family: IRANYekanX;
+    font-style: normal;
+    font-weight: 400;
+    src: url(../fonts/woff/IRANYEKANX/IRANYekanX-Regular.woff) format("woff"), url(/fonts/woff2/IRANYEKANX/IRANYekanX-Regular.woff2) format("woff2")
+}
+
+html {
+    overflow-x: hidden
+}
+
+body {
+    background-color: var(--background) !important;
+    font-family: 'IRANYekanX' !important;
+    direction: rtl;
+}
