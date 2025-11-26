@@ -3,7 +3,27 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use OpenApi\Annotations as OA;
 
+/**
+ * @OA\Schema(
+ *     schema="ProductRequest",
+ *     required={"name","slug","sku","price","stock","low_stock_threshold","unit","status"},
+ *     @OA\Property(property="name", type="string", example="محصول نمونه"),
+ *     @OA\Property(property="slug", type="string", example="sample-product"),
+ *     @OA\Property(property="sku", type="string", example="SKU-001"),
+ *     @OA\Property(property="description", type="string"),
+ *     @OA\Property(property="price", type="number", format="float", example=150000),
+ *     @OA\Property(property="stock", type="integer", example=20),
+     @OA\Property(property="low_stock_threshold", type="integer", example=5),
+     @OA\Property(property="unit", type="string", example="عدد"),
+     @OA\Property(property="status", type="string", example="active"),
+     @OA\Property(property="alerts_enabled", type="boolean", example=true),
+     @OA\Property(property="category_id", type="integer", nullable=true),
+     @OA\Property(property="metadata", type="object"),
+     @OA\Property(property="published_at", type="string", format="date-time")
+ )
+ */
 class ProductRequest extends FormRequest
 {
     /**

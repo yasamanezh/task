@@ -20,7 +20,7 @@ use Symfony\Component\HttpFoundation\Response;
 /**
  * @OA\Tag(
  *     name="Products",
- *     description="عملیات مربوط به محصولات"
+ *     description="مدیریت API محصولات"
  * )
  */
 class ProductController extends Controller
@@ -40,7 +40,7 @@ class ProductController extends Controller
      *     tags={"Products"},
      *     summary="لیست محصولات",
      *     security={{"sanctum":{}}},
-     *     @OA\Parameter(name="q", in="query", description="عبارت جستجو", @OA\Schema(type="string")),
+     *     @OA\Parameter(name="q", in="query", @OA\Schema(type="string"), description="عبارت جستجو"),
      *     @OA\Parameter(name="category_id", in="query", @OA\Schema(type="integer")),
      *     @OA\Parameter(name="status", in="query", @OA\Schema(type="string")),
      *     @OA\Parameter(name="per_page", in="query", @OA\Schema(type="integer", default=15)),
@@ -55,8 +55,6 @@ class ProductController extends Controller
             'status' => $request->query('status'),
         ], $request->integer('per_page', 15));
 
-        $products->load('category');
-
         return ProductResource::collection($products);
     }
 
@@ -64,12 +62,9 @@ class ProductController extends Controller
      * @OA\Post(
      *     path="/api/products",
      *     tags={"Products"},
-     *     summary="ایجاد محصول",
+     *     summary="ایجاد محصول جدید",
      *     security={{"sanctum":{}}},
-     *     @OA\RequestBody(
-     *         required=true,
-     *         @OA\JsonContent(ref="#/components/schemas/ProductRequest")
-     *     ),
+     *     @OA\RequestBody(required=true, @OA\JsonContent(ref="#/components/schemas/ProductRequest")),
      *     @OA\Response(response=201, description="ایجاد شد")
      * )
      */
@@ -86,7 +81,7 @@ class ProductController extends Controller
      * @OA\Get(
      *     path="/api/products/{id}",
      *     tags={"Products"},
-     *     summary="جزئیات محصول",
+     *     summary="نمایش محصول",
      *     security={{"sanctum":{}}},
      *     @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
      *     @OA\Response(response=200, description="موفقیت")
@@ -107,7 +102,7 @@ class ProductController extends Controller
      *     security={{"sanctum":{}}},
      *     @OA\Parameter(name="id", in="path", required=true, @OA\Schema(type="integer")),
      *     @OA\RequestBody(required=true, @OA\JsonContent(ref="#/components/schemas/ProductRequest")),
-     *     @OA\Response(response=200, description="به‌روزرسانی شد")
+     *     @OA\Response(response=200, description="موفقیت")
      * )
      */
     public function update(ProductRequest $request, Product $product, UpdateProduct $updateProduct): ProductResource
@@ -148,10 +143,11 @@ class ProductController extends Controller
      *     @OA\RequestBody(
      *         required=true,
      *         @OA\JsonContent(
-     *             @OA\Property(property="quantity", type="integer", example=10)
+     *             required={"quantity"},
+     *             @OA\Property(property="quantity", type="integer", example=5)
      *         )
      *     ),
-     *     @OA\Response(response=200, description="موجودی اصلاح شد")
+     *     @OA\Response(response=200, description="موجودی به‌روزرسانی شد")
      * )
      */
     public function adjustStock(Product $product, Request $request, AdjustProductStock $adjustProductStock): ProductResource
